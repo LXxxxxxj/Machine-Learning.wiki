@@ -19,7 +19,7 @@
 - Added Components
   1. 几率p，用于从罐子里面取样——取样产生资料D，p衡量h与f是否一致
   2. Eout(h)小，h与f就会很接近 
-  3. 不是在learning，只是在验证h的好坏（演算法从hypothesis set中选择h=g）
+  3. 不是在learning，只是在验证h的好坏（演算法从hypothesis set中选择h=g，选择的标准与要解决的问题有关）
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-d94b8190eb1ae322.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-7bd40a8a063e5fb7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Connection to Real Learning
