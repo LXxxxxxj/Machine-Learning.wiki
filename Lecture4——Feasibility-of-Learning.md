@@ -23,4 +23,5 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-d94b8190eb1ae322.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-7bd40a8a063e5fb7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Connection to Real Learning
-
+* Bad Sample：Ein与Eout差别很大
+* hypothesis的个数有限，样本D的数量N足够大，那么通过演算法A任意选择一个g，都有Ein约等于Eout成立
