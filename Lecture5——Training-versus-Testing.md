@@ -20,7 +20,7 @@
 * dichotomy(二分法)：将空间中的点（例如二维平面）用一条直线分成正类（蓝色o）和负类（红色x）
 * dichotomy H与hypotheses H的关系是：hypotheses H是平面上所有直线的集合，个数可能是无限个，而dichotomy H是平面上能将点完全用直线分开的直线种类，它的上界是2的N次方
   > 用dichotomy代替M
-* growth function：mH(H),对于由N个点组成的不同集合中，某集合对应的dichotomy最大，那么这个dichotomy值就是mH(H)，它的上界是2的N次方
+* growth function：mH(N),对于由N个点组成的不同集合中，某集合对应的dichotomy最大，那么这个dichotomy值就是mH(N)，它的上界是2的N次方
   <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-05936ffd674cc76b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240) 
   <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-ff0b3b9546eb4e7d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * 如何计算growth function?
