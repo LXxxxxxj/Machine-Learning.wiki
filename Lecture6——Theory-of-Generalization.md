@@ -22,3 +22,4 @@
   <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-111cba4598e059b9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * 如果能找到一个模型的break point，且是有限大的，那么就能推断出其成长函数mH(N)有界。
 # A Pictorial Proof
+  ![image.png](https://upload-images.jianshu.io/upload_images/10860788-8bad5ec8e561fb2b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
