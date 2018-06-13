@@ -1,7 +1,15 @@
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-6acff70ba6861c44.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-98e15ab1e1536301.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Definition of VC Dimension
-* 
+* **recap**
+  1. N^(k-1)是Bound function B(N,k)的上界，且比B(N,k)**稀疏**很多。
+  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-839c4b54dd8e4ad3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  2. VC bound可以转换为只与k和N相关，一般情况下样本N足够大，所以我们只考虑k值(k>=3)
+  ![image.png](https://upload-images.jianshu.io/upload_images/10860788-85d226dcbcb72c68.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* **VC Dimension**：在VC维上，hypothesis set可以shatter某N个点，不一定是所有N个点，=minimum(k)-1（k不存在时为无穷）<br>（**定义**：某假设集H能够shatter的最多inputs的个数，即最大完全正确的分类能力，注意，只要存在一种分布的inputs能够正确分类即满足）。
+  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-cac82916829936ec.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* **好hypothesis set**：VC维有限->Ein与Eout很接近(无论演算法A是否能够选出Ein很小的h)，与**算法、样本数据分布和目标函数**都没有关系
+  ![image.png](https://upload-images.jianshu.io/upload_images/10860788-1e81287f00f2e070.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # VC Dimension of Perceptrons
 # Physical Intuition of VC Dimension
 # Interpreting VC Dimension
