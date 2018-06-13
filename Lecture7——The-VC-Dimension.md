@@ -17,6 +17,19 @@
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-cf1dd75f215bfe0a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-5eb35f5e96abd1e0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-dd913f5ee8a89067.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-
 # Physical Intuition of VC Dimension
+* Degrees of Freedom：VC维的**物理意义**是hypothesis set**自由度**是多少，即hypothesis set能够做到多少事情，产生多少dichotomy，与参数的个数相等，但不一定总是成立。
+  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-f7e24827423a0cda.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  ![image.png](https://upload-images.jianshu.io/upload_images/10860788-7c8bf58454ab5c01.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Interpreting VC Dimension
+* **VC Bound Rephrase: Penalty for Model Complexity**
+  * 泛化误差，置信区间
+  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-ba2fbdc350bcb03d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  ![image.png](https://upload-images.jianshu.io/upload_images/10860788-64c382b76cea9996.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  ![image.png](https://upload-images.jianshu.io/upload_images/10860788-fc912ffb4f2be5b0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  ![image.png](https://upload-images.jianshu.io/upload_images/10860788-771291619041667a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  * 样本复杂度（Sample Complexity）(上限的上限的上限——**宽松**)
+  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-15afaa9b5eebcb73.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  ![image.png](https://upload-images.jianshu.io/upload_images/10860788-edcfcc1b77b81155.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+# 总结
+![image.png](https://upload-images.jianshu.io/upload_images/10860788-8ca373e2c0b11fc4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
