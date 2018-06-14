@@ -48,6 +48,15 @@
 * Error有两种：false accept和false reject
   1. 0/1 error对于这两种错误平等对待
   2. 但是，根据不同的机器学习问题，false accept和false reject应该有不同的权重，这和实际情况是符合的，比如是超市优惠，那么false reject应该设的大一些；如果是安保系统，那么false accept应该设的大一些。
-  3. 不同的应用需要不同的err
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-5e0dd146c4aa756e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 机器学习演算法A的cost function error估计有多种方法，真实的err一般难以计算，常用的替代方法有plausible或者friendly，根据具体情况而定
+  1. plausible：找一些有意义的错误衡量，noise的量很少,可以说服自己，不好设计演算法
+  2. friendly：好设计演算法，闭式解，凸优化
+  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-dcd2cbd3771216e7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Learning Flow：err，真正的目标；![https://latex.codecogs.com/png.latex?%5Cwidehat%7Berr%7D](https://latex.codecogs.com/png.latex?%5Cwidehat%7Berr%7D)：使演算法能够更好地优化的误差
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-265fea05efb6fe4e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Weighted Classification
+* 实际上，机器学习的Cost Function即来自于这些error，也就是算法里面的迭代的**目标函数**，通过优化使得Error（Ein）不断变小。
+* cost function中，false accept和false reject赋予不同的权重，在演算法中体现。对不同权重的错误惩罚，可以选用**virtual copying**的方法。
+* 调整这些**权重**也许可以解决**数据不平衡**问题
+<br> ![image.png](https://upload-images.jianshu.io/upload_images/10860788-1ac19c25c812ff5d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
