@@ -15,7 +15,7 @@
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-fc11099b091da43b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * **Target Distribution**：P(y|x)，**目标分布**，它实际上告诉我们**最好的选择**是什么，同时伴随着多少noise。
 <br>**P(x)**：哪些点是重要的，P(x)大表示经常可以被采样到
-<br>**P(y|x)**:最理想的mini-target
+<br>**P(y|x)**：最理想的mini-target
 
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-8446654020d8fe22.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * 新的学习流程图:
@@ -34,8 +34,8 @@
   3. 机器学习中最常用也是最简单的一种错误衡量方式，未来课程中，我们主要考虑这种方式
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-82899b91b520c682.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
   4. 两种方式：
-<br>**0/1 error**:对/错，常用于**分类**
-<br>**squared error**:预测与真实标签的接近程度，用于**回归**，实数问题，关心的是错误的距离，而不是对错
+<br>**0/1 error**：对/错，常用于**分类**
+<br>**squared error**：预测与真实标签的接近程度，用于**回归**，实数问题，关心的是错误的距离，而不是对错
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-dfe42536375d1e6c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * Ideal Mini­-Target：由**P(y|x)和err共同决定**
   1. 0/1 error：选择P(y|x)最大的值
