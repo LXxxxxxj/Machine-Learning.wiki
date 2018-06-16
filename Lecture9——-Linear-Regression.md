@@ -35,15 +35,23 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b3902d81cf943158.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
   1. y是N维空间的一个向量，**粉色区域**表示输入矩阵X乘以不同权值向量w所构成的空间，根据所有w的取值，预测输出都被限定在粉色的空间中。向量![https://latex.codecogs.com/gif.latex?%5Cwidehat%7By%7D](https://latex.codecogs.com/gif.latex?%5Cwidehat%7By%7D)就是粉色空间中的一个向量，代表**预测的一种**。y是实际样本数据输出值。
   2. 机器学习的**目的**是在粉色空间中找到一个![https://latex.codecogs.com/gif.latex?%5Cwidehat%7By%7D](https://latex.codecogs.com/gif.latex?%5Cwidehat%7By%7D)，使它最接近真实的y，那么我们只要将y在粉色空间上作**垂直投影**即可，投影得到的![https://latex.codecogs.com/gif.latex?%5Cwidehat%7By%7D](https://latex.codecogs.com/gif.latex?%5Cwidehat%7By%7D)即为在粉色空间内最接近y的向量。这样即可以使平均误差![https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bin%7D%7D](https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bin%7D%7D)最小。
-  3. 这里trace(I-­H)称为I-­H的迹，值为N-­(d+1)。这条性质很重要，**一个矩阵的 trace等于该矩阵的所有特征值(Eigenvalues)之和**。
-  4. I­-H这种转换的**物理意义**：原来有一个有N个自由度的向量y，投影到一个有d+1维的空间x（代表一列的自由度，即单一输入样本的参数，如图中粉色区域），而余数**剩余的自由度**最大只有N­-(d+1)种。
+  3. 这里trace(I-­H)称为I-­H的**迹**，值为N-­(d+1)。这条性质很重要，**一个矩阵的 trace等于该矩阵的所有特征值(Eigenvalues)之和**。
+  4. I­-H这种转换的**物理意义**：原来有一个有N个自由度的向量y，投影到一个有d+1维的空间x（代表一列的自由度，即单一输入样本的参数，如图中粉色区域），而余数**剩余的自由度**最大只有N­-(d+1)种（**能量**）。
 * 有噪声时
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-dd49ec1bc90cf378.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
   1. 图中，粉色空间的红色箭头是目标函数f(x)，虚线箭头是noise，可见，真实样本输出y由f(x)和noise相加得到。
-  2. 对noise在粉色空间做余数变换(I-H)，同样可以得到![https://latex.codecogs.com/gif.latex?y-%5Cwidehat%7By%7D](https://latex.codecogs.com/gif.latex?y-%5Cwidehat%7By%7D)那条绿色的线
+  2. 对noise在粉色空间做**余数变换**(I-H)，同样可以得到![https://latex.codecogs.com/gif.latex?y-%5Cwidehat%7By%7D](https://latex.codecogs.com/gif.latex?y-%5Cwidehat%7By%7D)那条绿色的线
   3. 由上面推导，已知向量y经过I­-H转换为![https://latex.codecogs.com/gif.latex?y-%5Cwidehat%7By%7D](https://latex.codecogs.com/gif.latex?y-%5Cwidehat%7By%7D)，而noise与y是**线性变换关系**，那么根据线性函数知识，我们推导出noise经过I­-H也能转换为![https://latex.codecogs.com/gif.latex?y-%5Cwidehat%7By%7D](https://latex.codecogs.com/gif.latex?y-%5Cwidehat%7By%7D)。
   4. 理解：![https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bin%7D%7D](https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bin%7D%7D)与![https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bout%7D%7D](https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bout%7D%7D)形式上只差了![https://latex.codecogs.com/gif.latex?%5Cfrac%7Bd&plus;1%7D%7BN%7D](https://latex.codecogs.com/gif.latex?%5Cfrac%7Bd&plus;1%7D%7BN%7D)项，从哲学上来说，![https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bin%7D%7D](https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bin%7D%7D)是我们看得到的样本的平均误差，如果有noise，我们把预测往noise那边偏一点，让![https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bin%7D%7D](https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bin%7D%7D)好看一点点，所以减去![https://latex.codecogs.com/gif.latex?%5Cfrac%7Bd&plus;1%7D%7BN%7D](https://latex.codecogs.com/gif.latex?%5Cfrac%7Bd&plus;1%7D%7BN%7D)项。那么同时，新的样本![https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bout%7D%7D](https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bout%7D%7D)是我们看不到的，如果noise在反方向，那么![https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bout%7D%7D](https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bout%7D%7D)就应该加上![https://latex.codecogs.com/gif.latex?%5Cfrac%7Bd&plus;1%7D%7BN%7D](https://latex.codecogs.com/gif.latex?%5Cfrac%7Bd&plus;1%7D%7BN%7D)项。
 * 学习曲线
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-ced08f1f36aac0a6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 <br>当N足够大时，![https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bin%7D%7D](https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bin%7D%7D)与![https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bout%7D%7D](https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bout%7D%7D)逐渐接近，满足![https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bin%7D%7D%5Capprox%20%5Coverline%7BE_%7Bout%7D%7D](https://latex.codecogs.com/gif.latex?%5Coverline%7BE_%7Bin%7D%7D%5Capprox%20%5Coverline%7BE_%7Bout%7D%7D)，且数值保持在noise level。这就类似VC理论，证明了当N足够大的时候，这种线性最小二乘法是可以进行机器学习的，算法有效！
 # Linear Regression for Binary Classification
+* 线性回归与线性分类：将-1，+1当作实数
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-f300808940d56078.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 一般情况下，squared error曲线在0/1 error曲线之上，即![https://latex.codecogs.com/gif.latex?err_%7B0/1%7D%5Cleq%20err_%7Bsqr%7D](https://latex.codecogs.com/gif.latex?err_%7B0/1%7D%5Cleq%20err_%7Bsqr%7D)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-075f34db0d6414fe.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 用squared error代替0/1 error，使得Eout上界变得**宽松**，但是**求解变得方便**，也就是说用线性回归方法仍然可以解决线性分类问题，效果不会太差
+<br>**可以使用Wlin来初始化pocket/PLA算法的W0，这样可以使PLA收敛更快！**
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-cdc15fcf6bd377e1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  
