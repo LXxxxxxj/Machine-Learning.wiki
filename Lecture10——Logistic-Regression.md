@@ -27,7 +27,7 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-c0ba57f7da83c405.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-22b75dbead03f580.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-4add277f99eed29d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-![image.png](https://upload-images.jianshu.io/upload_images/10860788-6f6e1e7aaa8efce6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-6f6e1e7aaa8efce6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Gradient of Logistic Regression Error
 * 找到w，使Ein(w)最小（Ein(w)连续，平滑，可微（二次可微），凸函数———梯度为0时的w即为最优解）
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-ab56e352c29cc753.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
