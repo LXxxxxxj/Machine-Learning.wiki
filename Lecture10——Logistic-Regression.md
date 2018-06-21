@@ -40,3 +40,19 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-1e70780e655abf57.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 <br>**在做梯度修正时，如果![https://latex.codecogs.com/gif.latex?y_%7Bn%7Dw%5E%7BT%7Dx_%7Bn%7D](https://latex.codecogs.com/gif.latex?y_%7Bn%7Dw%5E%7BT%7Dx_%7Bn%7D)很小，表示w在此样本上的预测结果是错的，此时Ein(w)很大，即此样本得到的权重会很大，重点修正**
 # Gradient Descent
+* 迭代优化：每次w都有更新
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-c4f30049c3b7041c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* PLA：v来自错误纠正
+<br>Logistic Regression：Ein(w)光滑，v：**单位**方向，![https://latex.codecogs.com/gif.latex?%5Ceta](https://latex.codecogs.com/gif.latex?%5Ceta)：步长
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-4578427ca673ea7e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 线性近似：使![https://latex.codecogs.com/gif.latex?E_%7Bin%7D%28w_%7Bt%7D&plus;%5Ceta%20%5Cupsilon%20%29](https://latex.codecogs.com/gif.latex?E_%7Bin%7D%28w_%7Bt%7D&plus;%5Ceta%20%5Cupsilon%20%29)对v线性
+<br>**泰勒展开**，对曲线取一小段时可以近似为线段
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-04a0ea51d4b4ece2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* **Gradient Descent**：![https://latex.codecogs.com/gif.latex?E_%7Bin%7D%28w_%7Bt%7D%29](https://latex.codecogs.com/gif.latex?E_%7Bin%7D%28w_%7Bt%7D%29)、![https://latex.codecogs.com/gif.latex?%5Ceta](https://latex.codecogs.com/gif.latex?%5Ceta)、![https://latex.codecogs.com/gif.latex?%5Cbigtriangledown%20E_%7Bin%7D%28w_%7Bt%7D%29](https://latex.codecogs.com/gif.latex?%5Cbigtriangledown%20E_%7Bin%7D%28w_%7Bt%7D%29)均为已知，所以要最小化![https://latex.codecogs.com/gif.latex?v%5E%7BT%7D%5Ctriangledown%20E_%7Bin%7D%28w_t%29](https://latex.codecogs.com/gif.latex?v%5E%7BT%7D%5Ctriangledown%20E_%7Bin%7D%28w_t%29)，就要是此内积最小，此时v与![https://latex.codecogs.com/gif.latex?%5Cbigtriangledown%20E_%7Bin%7D%28w_%7Bt%7D%29](https://latex.codecogs.com/gif.latex?%5Cbigtriangledown%20E_%7Bin%7D%28w_%7Bt%7D%29)即方向相反，即v=梯度反方向
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-0144d2102696bb00.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Choice of η：坡度大，步长大，坡度小，步长小，**η要改变**，与坡度正相关
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-0db427713734a99f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* ![https://latex.codecogs.com/gif.latex?%5Ceta%20%5Cpropto%20%5Cleft%20%5C%7C%20%5Ctriangledown%20E_%7Bin%7D%28w_t%29%20%5Cright%20%5C%7C](https://latex.codecogs.com/gif.latex?%5Ceta%20%5Cpropto%20%5Cleft%20%5C%7C%20%5Ctriangledown%20E_%7Bin%7D%28w_t%29%20%5Cright%20%5C%7C)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-88d662953468283a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 总结：Logistic Regression算法
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-9f0ea0354202a968.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
