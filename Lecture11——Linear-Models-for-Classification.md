@@ -18,5 +18,28 @@
   2. **logistic regression优于pocket**
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-55315cb071a6c57c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Stochastic Gradient Descent
+* Two **Iterative** Optimization Schemes
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-bcbc7106d724e5b5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  1. PLA：每次迭代只看一个点
+  2. Logistic Regression：每次迭代看所有点
+  3. 如何使Logistic Regression与PLA一样快？
+* Logistic Regression Revisited
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-2b83da74d0fd046b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  1. **随机过程的平均**：随机取n<N个点，然后对这n个点平均，期望值接近N个点的平均
+  2. **stochastic gradient**：随机取**一个点**，作为N个点的平均
+* Stochastic Gradient Descent (SGD)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-5b9eb942862e6a5b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  1. 随机梯度=真实梯度+零均值噪声
+  2. 足够的迭代之后，真实的梯度平均与随机梯度平均近似
+  3. 简单，计算快，适用于资料量很大或者资料是一笔一笔来（online learning）的情况
+  4. 缺点：不稳定
+* SGD logistic regression与PLA
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-f767f1f5269d900d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  1. SGD logistic regression = soft PLA：不是有错才更新，而是根据错误的多少来更新，错越多，更新越多！
+  2. PLA = SGD logistic regression with ![https://latex.codecogs.com/gif.latex?%5Ceta%20%3D1](https://latex.codecogs.com/gif.latex?%5Ceta%20%3D1) when ![https://latex.codecogs.com/gif.latex?w_%7Bt%7D%5E%7BT%7Dx_%7Bn%7D](https://latex.codecogs.com/gif.latex?w_%7Bt%7D%5E%7BT%7Dx_%7Bn%7D) large：当![https://latex.codecogs.com/gif.latex?w_%7Bt%7D%5E%7BT%7Dx_%7Bn%7D](https://latex.codecogs.com/gif.latex?w_%7Bt%7D%5E%7BT%7Dx_%7Bn%7D)很大的时候，sigmoid函数输出为1
+  3. 迭代停止条件：
+<br>Gradient Descent：梯度为0
+<br>SGD：（相信）迭代足够多次数之后会收敛
+  4. 步长（学习率）如何决定？（0.1附近——0.1126）
 # Multiclass via Logistic Regression
 # Multiclass via Binary Classification
