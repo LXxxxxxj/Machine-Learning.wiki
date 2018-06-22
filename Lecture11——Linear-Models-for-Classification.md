@@ -48,7 +48,7 @@
 * Solution：做soft分类，不再说Yes/No，而是考虑**可能性**！P(y|x)
 > 1. 此时，边界变得模糊，边界处几率小，取几率最大的那个——然后可以组合n个soft分类器
 > 2. 几率由sigmoid函数计算得到，由于sigmoid函数单调增，所以在比较大小时可以只考虑![https://latex.codecogs.com/gif.latex?w%5E%7BT%7Dx](https://latex.codecogs.com/gif.latex?w%5E%7BT%7Dx)
-  3. 下图中，k表示第k个分类器
+> 3. 下图中，k表示第k个分类器
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-45d4f491aa8244d7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * **One-Versus-All (OVA)算法**
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-82778a7930e2abd9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
