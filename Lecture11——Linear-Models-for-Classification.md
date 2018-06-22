@@ -40,6 +40,19 @@
   3. 迭代停止条件：
 <br>Gradient Descent：梯度为0
 <br>SGD：（相信）迭代足够多次数之后会收敛
-  4. 步长（学习率）如何决定？（0.1附近——0.1126）
+  4. **步长**（学习率）如何决定？（0.1附近——0.1126）
 # Multiclass via Logistic Regression
+* Multiclass Classification：是非题->选择题，常应用于**识别**问题
+* Idea：应用binary classification，每次分一个类别——n个类别，n个分类器
+> 此时，可以分为三类：可以完全确定类别的地方（n个分类器无重叠），不确定的地方：n个分类器有重叠的地方和n个分类器都没有涉及到的地方
+* Solution：做soft分类，不再说Yes/No，而是考虑**可能性**！P(y|x)
+> 1. 此时，边界变得模糊，边界处几率小，取几率最大的那个——然后可以组合n个soft分类器
+> 2. 几率由sigmoid函数计算得到，由于sigmoid函数单调增，所以在比较大小时可以只考虑![https://latex.codecogs.com/gif.latex?w%5E%7BT%7Dx](https://latex.codecogs.com/gif.latex?w%5E%7BT%7Dx)
+  3. 下图中，k表示第k个分类器
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-45d4f491aa8244d7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* **One-Versus-All (OVA)算法**
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-82778a7930e2abd9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  1. 优点：效率高，可以并行处理；只要是类似于logistic regression的演算法都可以使用（输出是[0,1]之间的实数，或者输出可以用于比较大小）
+  2. 缺点：类别不均衡——比如只有很少的负类，此时算法只要预测为正类准确率就会很高
+  3. **个别的估计**，没有考虑几率之和为1等因素——multinomial (‘coupled’) logistic regression有考虑这些问题，可能会得到更好的估计
 # Multiclass via Binary Classification
