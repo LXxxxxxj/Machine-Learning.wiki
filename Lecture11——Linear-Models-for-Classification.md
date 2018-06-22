@@ -53,6 +53,13 @@
 * **One-Versus-All (OVA)算法**
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-82778a7930e2abd9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
   1. 优点：效率高，可以并行处理；只要是类似于logistic regression的演算法都可以使用（输出是[0,1]之间的实数，或者输出可以用于比较大小）
-  2. 缺点：类别不均衡——比如只有很少的负类，此时算法只要预测为正类准确率就会很高
+  2. 缺点：类别很多时，出现类别不均衡的概率会很大——比如只有很少的负类，此时算法只要预测为正类准确率就会很高
   3. **个别的估计**，没有考虑几率之和为1等因素——multinomial (‘coupled’) logistic regression有考虑这些问题，可能会得到更好的估计
 # Multiclass via Binary Classification
+* 解决类别不均衡的问题：从所有类别中选择两个类别进行分类（one versus one而不是one versus all，Pairwise），一共有![https://latex.codecogs.com/gif.latex?C_%7Bn%7D%5E%7B2%7D](https://latex.codecogs.com/gif.latex?C_%7Bn%7D%5E%7B2%7D)个分类器
+* 如何**组合**？投票
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-43484d4995dd04b7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* **One-versus-one (OVO)算法**
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-fdb4c2f0c627f1c8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  1. 有效率，使用的资料量少，稳定，可以和任何binary classification算法搭配（general）
+  2. more space, slower prediction, more training
