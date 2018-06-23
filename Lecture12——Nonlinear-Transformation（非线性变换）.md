@@ -26,6 +26,6 @@
   1. 特征转换Φ
   2. 线性模型演算法A
 * Feature Transform Φ
-<br>数字识别问题，我们从**原始的像素值**特征转换为一些实际的concrete特征，比如密度、对称性等等，这也用到了feature transform的思想。
+<br>数字识别问题，我们从**原始的像素值**特征转换(通过对这个问题的了解)为一些实际的concrete特征，比如密度、对称性等等，这也用到了feature transform的思想。
 # Price of Nonlinear Transform
 # Structured Hypothesis Sets
