@@ -10,8 +10,22 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-907172b13aba03f1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * Linear Hypotheses in Z-Space：只能对应到特殊的二次曲线
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-0760273227f7d248.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-* General Quadratic Hypothesis Set——所有可能非二次曲线，需要所有可能的二次项，一次项，常数项
-<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-81fc16f4c93b454c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* General Quadratic Hypothesis Set——要想得到在x空间中的所有可能的二次曲线，需要所有的二次项，一次项，常数项
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-530c517925c8c440.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Nonlinear Transform
+* Good Quadratic Hypothesis：“好”：Ein小，**转化到z空间**
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-215d2d599ece9f3d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* The Nonlinear Transform Steps：
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-68ab9e2df229b9e6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  1. x空间转换到z空间
+  2. 在z空间找到直线
+  3. 返回x空间**反对应**找到二次曲线边界（想象）
+  4. 注：反运算![https://latex.codecogs.com/gif.latex?%5CPhi%20%5E%7B-1%7D](https://latex.codecogs.com/gif.latex?%5CPhi%20%5E%7B-1%7D)不一定存在。**实际**：将x空间的点通过![https://latex.codecogs.com/gif.latex?%5CPhi](https://latex.codecogs.com/gif.latex?%5CPhi)对应到z空间之后再做判断！
+* Nonlinear Model via **Nonlinear Φ + Linear Models**
+<br>两个选择：
+  1. 特征转换Φ
+  2. 线性模型演算法A
+* Feature Transform Φ
+<br>数字识别问题，我们从**原始的像素值**特征转换为一些实际的concrete特征，比如密度、对称性等等，这也用到了feature transform的思想。
 # Price of Nonlinear Transform
 # Structured Hypothesis Sets
