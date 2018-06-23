@@ -44,6 +44,7 @@
 * Structured Hypothesis Sets
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-2da8c8d7a83b8ff9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 <br>从上图中也可以看到，随着变换多项式的阶数增大，虽然 逐渐减小，但是model complexity会逐渐增大，造成 很大，所以阶数不能太高。
-* Linear Model First：**很多时候，线性模型会有很好的效果**
-<br>**使用非线性变换的最安全的做法，尽可能使用简单的模型，而不是模型越复杂越好。**
+* Linear Model First
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b2b39d792b797b29.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>**使用非线性变换的最安全的做法，尽可能使用简单的模型，而不是模型越复杂越好。**
+<br>**很多时候，线性模型会有很好的效果**
