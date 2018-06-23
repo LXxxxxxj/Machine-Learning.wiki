@@ -28,4 +28,13 @@
 * Feature Transform Φ
 <br>数字识别问题，我们从**原始的像素值**特征转换(通过对这个问题的了解)为一些实际的concrete特征，比如密度、对称性等等，这也用到了feature transform的思想。
 # Price of Nonlinear Transform
+* Computation/Storage Price
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-a7d8c667c5338db3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-9b4e44fba6e1e1f3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Model Complexity Price
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-d2807a66c13cf696.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Generalization Issue
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-dd15279a7c324544.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Danger of Visual Choices
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-2f423359a53d96d2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Structured Hypothesis Sets
