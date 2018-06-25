@@ -31,5 +31,7 @@
 <br>**向量![https://latex.codecogs.com/gif.latex?-%5Ctriangledown%20Ein%28w_%7BREG%7D%29](https://latex.codecogs.com/gif.latex?-%5Ctriangledown%20Ein%28w_%7BREG%7D%29)与向量![https://latex.codecogs.com/gif.latex?w_%7BREG%7D](https://latex.codecogs.com/gif.latex?w_%7BREG)平行**
 * 目标
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-1421adfab08e1689.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 线性回归：
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b2db3ddf3abfb58a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Regularization and VC Theory
 # General Regularizers
