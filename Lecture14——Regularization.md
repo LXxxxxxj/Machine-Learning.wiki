@@ -31,7 +31,24 @@
 <br>**向量![https://latex.codecogs.com/gif.latex?-%5Ctriangledown%20Ein%28w_%7BREG%7D%29](https://latex.codecogs.com/gif.latex?-%5Ctriangledown%20Ein%28w_%7BREG%7D%29)与向量![https://latex.codecogs.com/gif.latex?w_%7BREG%7D](https://latex.codecogs.com/gif.latex?w_%7BREG)平行**
 * 目标
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-1421adfab08e1689.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-* 线性回归：
-<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b2db3ddf3abfb58a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 如果![https://latex.codecogs.com/gif.latex?%5Clambda](https://latex.codecogs.com/gif.latex?%5Clambda)已知且大于0
+  1. 线性回归：![https://latex.codecogs.com/gif.latex?%5Ctriangledown%20E_%7Bin%7D%28w_%7BREG%7D%29](https://latex.codecogs.com/gif.latex?%5Ctriangledown%20E_%7Bin%7D%28w_%7BREG%7D%29)已经求得，所以得到关于![https://latex.codecogs.com/gif.latex?w_%7BREG%7D](https://latex.codecogs.com/gif.latex?w_%7BREG%7D)的线性方程
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-a1b134172dc06a87.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>**最优解**：![image.png](https://upload-images.jianshu.io/upload_images/10860788-e262251caa9fd106.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>因为![https://latex.codecogs.com/gif.latex?Z%5ETZ](https://latex.codecogs.com/gif.latex?Z%5ETZ)是半正定矩阵，![https://latex.codecogs.com/gif.latex?%5Clambda](https://latex.codecogs.com/gif.latex?%5Clambda)>0，所以![https://latex.codecogs.com/gif.latex?Z%5ETZ&plus;%5Clambda%20I](https://latex.codecogs.com/gif.latex?Z%5ETZ&plus;%5Clambda%20I)一定是正定矩阵，即一定**可逆**
+<br>统计学上叫做ridge regression（岭回归）
+  2. 更一般的情况，比如logistic regression，此时方程不是线性的（**积分**）
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b2b0007f37052eea.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>**最优解**：![image.png](https://upload-images.jianshu.io/upload_images/10860788-1e9506f229e6bb91.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>问题转化为最小化无限制条件的![https://latex.codecogs.com/gif.latex?E_%7Baug%7D%28w%29](https://latex.codecogs.com/gif.latex?E_%7Baug%7D%28w%29)，这个函数称为Augmented Error，第二项是限定条件regularizer，也称为weight-­decay regularization
+* 结果：
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-a49a68dffa95a7a0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 从图中可以看出，当![https://latex.codecogs.com/gif.latex?%5Clambda](https://latex.codecogs.com/gif.latex?%5Clambda)=0时，发生了过拟合；当![https://latex.codecogs.com/gif.latex?%5Clambda](https://latex.codecogs.com/gif.latex?%5Clambda)=0.0001时，拟合的效果很好；当![https://latex.codecogs.com/gif.latex?%5Clambda](https://latex.codecogs.com/gif.latex?%5Clambda)=0.01和1 时，发生了欠拟合。我们可以把![https://latex.codecogs.com/gif.latex?%5Clambda](https://latex.codecogs.com/gif.latex?%5Clambda)看成是一种penality，即**对hypothesis复杂度的惩罚**，![https://latex.codecogs.com/gif.latex?%5Clambda](https://latex.codecogs.com/gif.latex?%5Clambda)越大，w就越小，对应于C值越小，即这种惩罚越大，拟合曲线就会越**平滑**，高阶项就会削弱，容易发生欠拟合。![https://latex.codecogs.com/gif.latex?%5Clambda](https://latex.codecogs.com/gif.latex?%5Clambda)一般取比较小的值就能达到良好的拟合效果，过大过小都有问题，但究竟取什么值，要根据具体训练数据和模型进行分析与调试。
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-7d227a041299a7fe.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 这种regularization不仅可以用在多项式的hypothesis中，还可以应用在logistic regression等其他hypothesis中，都可以达到防止过拟合的效果。
+* Some Detail: Legendre Polynomials
+<br> 做**polynomial transform**时，如果![https://latex.codecogs.com/gif.latex?x%5Cin%20%5B-1%2C&plus;1%5D](https://latex.codecogs.com/gif.latex?x%5Cin%20%5B-1%2C&plus;1%5D)，当q很大时，![https://latex.codecogs.com/gif.latex?x%5Eq](https://latex.codecogs.com/gif.latex?x%5Eq)会很小，要想此项起作用，就需要很大的w，而正则化则是使w很小——**过度惩罚**了高阶项的w
+<br>**解决办法**：**垂直基底**，为了避免出现这种数据大小差别很大的情况，可以使用Legendre Polynomials，各项之间正交，内积为0
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-a0a57699ee657d5d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Regularization and VC Theory
 # General Regularizers
