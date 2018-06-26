@@ -66,6 +66,6 @@
 * L2 and L1 Regularizer：
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-0c75d63d4e3a4167.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
   1. L2：凸函数，平滑，处处可微，**易于优化**！
-  2. L1：凸函数，w=0时不可微分，难解！**解常常是稀疏（很多w=0）的，比较快**！最优解常常发生在正方形顶点上，因为在边上椭圆的梯度方向不太可能平行于正方形边的法线方向，所以会有向着顶点移动的梯度！
+  2. L1：凸函数，w=0时不可微分，难解！**解常常是稀疏（很多w=0）的，比较快（只需要不是0的项）**！最优解常常发生在正方形顶点上，因为在边上椭圆的梯度方向不太可能平行于正方形边的法线方向，所以会有向着顶点移动的梯度分量！
 * The Optimal λ：noise越大，λ越大！
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-d7163b32f2627de1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
