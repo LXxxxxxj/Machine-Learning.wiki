@@ -51,4 +51,21 @@
 <br>**解决办法**：**垂直基底**，为了避免出现这种数据大小差别很大的情况，可以使用Legendre Polynomials，各项之间正交，内积为0
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-a0a57699ee657d5d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Regularization and VC Theory
+* Regularization and VC Theory
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-eb70c4a3d1f322c5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Augmented Error：C与某些![https://latex.codecogs.com/gif.latex?%5Clambda](https://latex.codecogs.com/gif.latex?%5Clambda)对应，但是并没有真正限制在H(C)，在做最佳化时，某种角度考虑了所有w，但是只使用了某些w
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-6a77882657cd282f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Eaug(w)比Ein更接近于Eout!
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-5aa0f1f9bb31360b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* VC Dimension：有效的dvc小于理论上的dvc
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-2f360b38cbd51e1d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-5d6b039127acfa8c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # General Regularizers
+* 那么通用的Regularizers，即![https://latex.codecogs.com/gif.latex?%5COmega%20%28w%29](https://latex.codecogs.com/gif.latex?%5COmega%20%28w%29)，应该选择什么样的形式呢？一般地，我们会朝着**目标函数的方向**进行选取。有三种方式：target­-dependent, plausible, friendly，选择的不好的时候，![https://latex.codecogs.com/gif.latex?%5Clambda%3D0](https://latex.codecogs.com/gif.latex?%5Clambda%3D0)可以保证！
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b652e38d9c7694bd.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* L2 and L1 Regularizer：
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-0c75d63d4e3a4167.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  1. L2：凸函数，平滑，处处可微，**易于优化**！
+  2. L1：凸函数，w=0时不可微分，难解！**解常常是稀疏（很多w=0）的，比较快**！最优解常常发生在正方形顶点上，因为在边上椭圆的梯度方向不太可能平行于正方形边的法线方向，所以会有向着顶点移动的梯度！
+* The Optimal λ：noise越大，λ越大！
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-d7163b32f2627de1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
