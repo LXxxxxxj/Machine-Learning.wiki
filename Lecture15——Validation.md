@@ -34,5 +34,9 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-34b9cfa6ac4b8c37.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * Validation in Practice：Dtrain太小不好！
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-0b81f94a8bb662ef.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* K的选择：
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-877a5da79e655810.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 折中的办法：K=N/5，划分验证集，通常并不会增加整体时间复杂度，反而会减少，因为Dtrain减少了。
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-6b2eda2661f025bf.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Leave-One-Out Cross Validation
 # V-Fold Cross Validation
