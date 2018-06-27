@@ -11,9 +11,15 @@
   <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-3e0fc5489f3d834c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * 选择**Etest最小**的？
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b97069c9502ae7eb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>**额外的测试资料无法获得**
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-99e02e4ba99bdf29.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-* Comparison between Ein and Etest
+* Comparison between Ein and Etest：**折中，验证集**
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-1be62e71b0e2ea4b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Validation
+* 从训练集D中抽出一部分K个数据作为验证集Dval，对应的error记为Eval。
+* **前提**是保证Dval**独立同分布**（iid）于P(x,y)，也就是说Dval的选择是从D中**平均随机抽样**得到的，这样能够把Eval与Eout联系起来。D中去除Dval后的数据就是供模型选择的训练数据Dtrain，其大小为N-­k。从Dtrain中选择最好的g，记为![https://latex.codecogs.com/gif.latex?g_m%5E-](https://latex.codecogs.com/gif.latex?g_m%5E-)。
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-24decf5596a12950.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 使用Dtrain训练模型，得到最佳的![https://latex.codecogs.com/gif.latex?g_m%5E-](https://latex.codecogs.com/gif.latex?g_m%5E-)，使用![https://latex.codecogs.com/gif.latex?g_m%5E-](https://latex.codecogs.com/gif.latex?g_m%5E-)对Dval进行验证，得到如下Hoffding不等式：
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-4adb4525f388da62.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Leave-One-Out Cross Validation
 # V-Fold Cross Validation
