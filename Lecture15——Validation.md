@@ -26,5 +26,12 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-8cd6e533e8a57a07.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * 从学习曲线可知，数据量越大，Eout越小，所以使用N个样本作为训练集要比使用N-k个样本好，即D的Eout要比Dtrain的Eout小
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-113790410aa89c1e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 所以，我们**通常的做法**是通过Dval来选择最好的![https://latex.codecogs.com/gif.latex?g_%7Bm%5E*%7D%5E-](https://latex.codecogs.com/gif.latex?g_%7Bm%5E*%7D%5E-)对应的模型![https://latex.codecogs.com/gif.latex?m%5E*](https://latex.codecogs.com/gif.latex?m%5E*)，再对**整体样本集D**使用该模型进行训练，最终得到最好的![https://latex.codecogs.com/gif.latex?g_%7Bm%5E*%7D](https://latex.codecogs.com/gif.latex?g_%7Bm%5E*%7D)。
+* 使用验证集进行模型选择的整个过程为：
+<br>先将D分成两个部分，一个是训练样本Dtrain，一个是验证集Dval。若有M个模型，那么分别对每个模型在Dtrain上进行训练，得到![https://latex.codecogs.com/gif.latex?g_%7Bm%7D%5E-](https://latex.codecogs.com/gif.latex?g_%7Bm%7D%5E-)，再用Dval对每个![https://latex.codecogs.com/gif.latex?g_%7Bm%7D%5E-](https://latex.codecogs.com/gif.latex?g_%7Bm%7D%5E-)进行验证（Eval），选择表现最好的![https://latex.codecogs.com/gif.latex?g_%7Bm%5E*%7D%5E-](https://latex.codecogs.com/gif.latex?g_%7Bm%5E*%7D%5E-)，则**该g对应的模型被选择**。最后使用该模型对整个D进行训练，得到最终的![https://latex.codecogs.com/gif.latex?g_%7Bm%5E*%7D](https://latex.codecogs.com/gif.latex?g_%7Bm%5E*%7D)。下图展示了整个模型选择的过程：
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-9ff79900d276078a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 不等式关系满足：
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-34b9cfa6ac4b8c37.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Validation in Practice
 # Leave-One-Out Cross Validation
 # V-Fold Cross Validation
