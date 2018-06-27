@@ -32,6 +32,7 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-9ff79900d276078a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * 不等式关系满足：
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-34b9cfa6ac4b8c37.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-* Validation in Practice
+* Validation in Practice：Dtrain太小不好！
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-0b81f94a8bb662ef.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Leave-One-Out Cross Validation
 # V-Fold Cross Validation
