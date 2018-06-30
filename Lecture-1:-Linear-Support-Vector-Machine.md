@@ -19,6 +19,22 @@
   > 4. 左边分类线与右边分类线的最大差别：对**测量误差的容忍度**不同
   > 5. 如果每一笔训练资料距离分类线越远的话，就表示分类线可以忍受更多的测量误差（noise）。**noise是造成overfitting的主要原因，而测量误差也是一种noise**。
   > 6. 所以，如果**分类线**对测量误差的容忍性越好的话，表示这是一条不错的分类线。那么，我们的**目标就是找到这样一条最“健壮”的线**，即**距离数据点越远越好**。
+* 线与点有多远：比较“胖”，能容忍误差，**robustness=离线最近的点到线的距离，margin**
+* Large-Margin Separating Hyperplane
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-6ae90584d41f25cc.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>目的就是找到使margin最大时对应的w值，所以，满足如下两个条件：（转化为**最优化问题**）
+  > 1. 分类正确，即所有![https://latex.codecogs.com/gif.latex?y_nw%5ETx_n%3E0](https://latex.codecogs.com/gif.latex?y_nw%5ETx_n%3E0)（同号）
+  > 2. margin（边界）最大化
 # Standard Large-Margin Problem
+* 求解最优化问题
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-338af6e14384b838.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 首先需要计算每个点到直线(平面)的距离
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-611b75d006c55961.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* **平面->分类面**：分类面需要**满足条件1**，所以可以去掉绝对值：
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-51fe1911c472ca4a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* **分类面->特殊的分类面**，更简化：同一个分类面上的线可以用不同的方程式来表达，所以对w, b进行缩放不会产生影响。
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-75a2c278b3b0a05f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* **Standard Large-Margin Hyperplane Problem**：放松约束条件，最小的=1——>每一个都大于等于1（必要条件）
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-980bdcaad655797f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Support Vector Machine
 # Reasons behind Large-Margin Hyperplane
