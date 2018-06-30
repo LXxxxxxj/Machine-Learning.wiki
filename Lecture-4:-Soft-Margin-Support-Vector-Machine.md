@@ -1,0 +1,4 @@
+# Motivation and Primal Problem
+# Dual Problem
+# Messages behind Soft-Margin SVM
+# Model Selection
