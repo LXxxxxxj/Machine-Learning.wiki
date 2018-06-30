@@ -66,5 +66,6 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-09d0a5802493fb3b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
   > 1. 与数据所处的空间有关系（超球的半径R）
   > 2. 想要的距离（胖瘦程度）：![https://latex.codecogs.com/gif.latex?%5Crho](https://latex.codecogs.com/gif.latex?%5Crho)
-* 希望VC Dimension小，泛化能力强，希望边界复杂，Ein小——**特征转换+SVM(Large-Margin Hyperplanes)**
+* 希望VC Dimension小，泛化能力强，希望边界复杂，Ein小：
+<br>**特征转换+SVM(Large-Margin Hyperplanes)**
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b3c07fdac88a1f78.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
