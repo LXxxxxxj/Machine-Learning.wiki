@@ -24,7 +24,7 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-6ae90584d41f25cc.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 <br>目的就是找到使margin最大时对应的w值，所以，满足如下两个条件：（转化为**最优化问题**）
   > 1. 分类正确，即所有![https://latex.codecogs.com/gif.latex?y_nw%5ETx_n%3E0](https://latex.codecogs.com/gif.latex?y_nw%5ETx_n%3E0)（同号）
-  > 2. margin（边界）最大化
+  > 2. margin（间隔）最大化
 # Standard Large-Margin Problem
 * 求解最优化问题
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-338af6e14384b838.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
@@ -37,4 +37,34 @@
 * **Standard Large-Margin Hyperplane Problem**：放松约束条件，最小的=1——>每一个都大于等于1（必要条件）
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-980bdcaad655797f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Support Vector Machine
+* w确定之后，可以根据约束条件确定b
+* 分类面仅仅由**分类面的两边距离它最近的几个点**决定，其它点对分类面没有影响。决定分类面的几个点称之为**支持向量**（Support Vector），好比这些点“支撑”着分类面。
+* **利用Support Vector得到最佳分类面**的方法，称为**支持向量机**（Support Vector Machine）。
+* SVM的一般求解方法：
+<br>**目标**：
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-2d35612b8ee42466.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  > 1. 目标函数是w的二次函数（凸函数）
+  > 2. 约束条件是(b, w)线性约束
+  > 3. 所以，此问题是一个二次规划问题，Quadratic Programming（QP）——表示成**二次规划的标准形式**，然后使用软件自带的**二次规划的库函数**来求解。
+* SVM与标准二次规划问题的参数对应关系：
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-db02f08d7c7c4fc4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  > 1. 二次规划的一般形式：**最小化关于u向量的二次函数**，二次项的系数放在Q矩阵中，一次项系数放在p向量里面
+  > 2. **约束条件**是线性的，M个条件，每个条件的一次项系数放在am向量里面，常数项放在cm向量里面
+  > 3. 目标：找到u, Q, p, a, c, M
+* 线性SVM算法
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-506ff67466847c73.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  > 1. hard margin: 所有点都不能分错！
+  > 2. linear: 在x空间的分隔线（分隔超平面）
+  > 3. 非线性：包含x的高阶项，**特征转换**，![https://latex.codecogs.com/gif.latex?z_n%3D%5CPhi%20%28x_n%29](https://latex.codecogs.com/gif.latex?z_n%3D%5CPhi%20%28x_n%29)，从非线性的x域映射到线性的z域空间，再利用Linear Hard­-Margin SVM Algorithm求解
 # Reasons behind Large-Margin Hyperplane
+* SVM的**理论解释**
+* SVM与regularization的类比
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-216d33029bd08b22.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  > SVM(large-margin hyperplane)实际上是一种regularization：‘weight-decay regularization’ within Ein = 0
+* **Large-­Margin会限制Dichotomies的个数**——**有效的VC Dimension变小**，复杂度降低，得到![https://latex.codecogs.com/gif.latex?E_%7Bout%7D%5Capprox%20E_%7Bin%7D](https://latex.codecogs.com/gif.latex?E_%7Bout%7D%5Capprox%20E_%7Bin%7D)，泛化能力强。
+* 概念的角度：演算法的VC Dimension
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-09d0a5802493fb3b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  > 1. 与数据所处的空间有关系（超球的半径R）
+  > 2. 想要的距离（胖瘦程度）：![https://latex.codecogs.com/gif.latex?%5Crho](https://latex.codecogs.com/gif.latex?%5Crho)
+* 希望VC Dimension小，泛化能力强，希望边界复杂，Ein小——**特征转换+SVM(Large-Margin Hyperplanes)**
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b3c07fdac88a1f78.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
