@@ -19,5 +19,12 @@
   > 最优化过程：对于每一个b, w，调整![https://latex.codecogs.com/gif.latex?%5Calpha%20_n%5Cgeq%200](https://latex.codecogs.com/gif.latex?%5Calpha%20_n%5Cgeq%200)，使得拉格朗日函数值最大，作为(b, w)的代表值，然后取所有**拉格朗日函数值——代表值**中最小时对应的b, w
 <br>**最大化**使得**不满足约束条件**的(b, w)的拉格朗日函数值（代表值）取到![https://latex.codecogs.com/gif.latex?%5Cinfty](https://latex.codecogs.com/gif.latex?%5Cinfty)，此时![https://latex.codecogs.com/gif.latex?1-y_n%28w%5ETz_n&plus;b%29%3E0](https://latex.codecogs.com/gif.latex?1-y_n%28w%5ETz_n&plus;b%29%3E0)，![https://latex.codecogs.com/gif.latex?%5Calpha%20_n%3D%5Cinfty](https://latex.codecogs.com/gif.latex?%5Calpha%20_n%3D%5Cinfty)；满足约束条件的取为![https://latex.codecogs.com/gif.latex?%5Cfrac%7B1%7D%7B2%7Dw%5ETw](https://latex.codecogs.com/gif.latex?%5Cfrac%7B1%7D%7B2%7Dw%5ETw)，此时![https://latex.codecogs.com/gif.latex?1-y_n%28w%5ETz_n&plus;b%29%5Cleq%200](https://latex.codecogs.com/gif.latex?1-y_n%28w%5ETz_n&plus;b%29%5Cleq%200)，![https://latex.codecogs.com/gif.latex?%5Calpha%20_n%3D0](https://latex.codecogs.com/gif.latex?%5Calpha%20_n%3D0)。在**最小化**过程中不满足的被淘汰！
 # Lagrange Dual SVM
+* 拉格朗日对偶问题：SVM的max与min交换，解决了对偶问题，就得到了SVM问题的**下界**。
+![image.png](https://upload-images.jianshu.io/upload_images/10860788-e973e7de6a030103.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* ![https://latex.codecogs.com/gif.latex?%5Cgeq](https://latex.codecogs.com/gif.latex?%5Cgeq)是一种**弱对偶关系**
+<br>对于QP，如果**函数是凸的（convex primal），函数有解（feasible primal），条件是线性的（linear constraints），**此时
+上述不等式关系就变成**强对偶关系**，![https://latex.codecogs.com/gif.latex?%5Cgeq](https://latex.codecogs.com/gif.latex?%5Cgeq)变成=，即**一定存在满足条件的解![https://latex.codecogs.com/gif.latex?%28b%2Cw%2C%5Calpha%20%29](https://latex.codecogs.com/gif.latex?%28b%2Cw%2C%5Calpha%20%29)**，使等式左边和右边都成立，SVM的解就转化为右边的形式。
+<br>原问题转换成解右边的问题，右边问题的第一步min是关于(b, w)的**无条件最优化问题**
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-d6cc1e15e6d5edc0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Solving Dual SVM
 # Messages behind Dual SVM
