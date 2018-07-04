@@ -46,3 +46,8 @@
 * 缩放因子![https://latex.codecogs.com/gif.latex?%5Cgamma](https://latex.codecogs.com/gif.latex?%5Cgamma)取值不同，会得到不同的高斯核函数，hyperplanes不同，分类效果也有很大的差异。![https://latex.codecogs.com/gif.latex?%5Cgamma](https://latex.codecogs.com/gif.latex?%5Cgamma)变大，标准差变小，高斯函数变尖，overfitting，**需要仔细选择![https://latex.codecogs.com/gif.latex?%5Cgamma](https://latex.codecogs.com/gif.latex?%5Cgamma)！不要太大**
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-2e5a66bf4dac1734.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Comparison of Kernels
+* kernel的优缺点
+* Linear Kernel
+* Polynomial Kernel
+* Gaussian Kernel
+* Other Valid Kernels
