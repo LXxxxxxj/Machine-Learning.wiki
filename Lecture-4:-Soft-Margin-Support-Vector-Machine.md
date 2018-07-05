@@ -50,3 +50,4 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-25f4b4febf4ccf6a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * 通过SV的数量来选择模型，但是SV的数量**不是平滑**的，且只是**误差的一个上限，不是真实的误差**，通常用来排除比较危险的模型
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-a07af75da5cdcf6a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+# 以上都是基于binary classification
