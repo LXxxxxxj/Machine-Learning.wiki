@@ -10,5 +10,11 @@
 * SVM as Regularized Model
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-2f241cfc5d389ebc.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # SVM versus Logistic Regression
+* **Algorithmic Error Measure of SVM**是0/1 error的上限（且是凸的）
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-d5f3c157d7cf079d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* **Connection between SVM and Logistic Regression**
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-5fe74c9e2840c3dc.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Linear Models for Binary Classification
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-6b9a6ed5dc72196e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # SVM for Soft Binary Classification
 # Kernel Logistic Regression
