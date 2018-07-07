@@ -11,7 +11,7 @@
 * Linear versus Kernel Ridge Regression
 <br>Linear要求解的逆矩阵是d*d的，Kernel要求解的逆矩阵是N*N的
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-30b793b7997cde0b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-* ![https://latex.codecogs.com/gif.latex?g%28x%29%3D%5Csum_%7Bn%3D1%7D%5E%7BN%7D%20%5Cbeta%20_nK%28x_n%2Cx%29](https://latex.codecogs.com/gif.latex?g%28x%29%3D%5Csum_%7Bn%3D1%7D%5E%7BN%7D%20%5Cbeta%20_nK%28x_n%2Cx%29)
+* 结果：![https://latex.codecogs.com/gif.latex?g%28x%29%3D%5Csum_%7Bn%3D1%7D%5E%7BN%7D%20%5Cbeta%20_nK%28x_n%2Cx%29](https://latex.codecogs.com/gif.latex?g%28x%29%3D%5Csum_%7Bn%3D1%7D%5E%7BN%7D%20%5Cbeta%20_nK%28x_n%2Cx%29)
 # Support Vector Regression Primal
 # Support Vector Regression Dual
 # Summary of Kernel Models
