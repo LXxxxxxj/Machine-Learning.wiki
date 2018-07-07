@@ -28,4 +28,18 @@
 * Quadratic Programming for SVR：tube高度：![https://latex.codecogs.com/gif.latex?2%5Cvarepsilon](https://latex.codecogs.com/gif.latex?2%5Cvarepsilon)
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-8be34b0fb7489205.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Support Vector Regression Dual
+* 拉格朗日乘子
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-739a40144934b6af.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* SVM Dual and SVR Dual
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-82216eecc7fdec1e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Sparsity of SVR Solution
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-d386b18e31c8d0b2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Summary of Kernel Models
+* Map of Linear Models
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-65a2275bbb37a86e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Map of Linear/Kernel Models
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-e2ef763d342fc15a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Map of Linear/Kernel Models
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-09c7bc12d44e8b8f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Kernel Models
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-c68cf5e186774164.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
