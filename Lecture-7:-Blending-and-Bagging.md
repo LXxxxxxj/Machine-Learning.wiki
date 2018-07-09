@@ -49,9 +49,33 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-2a7a61dd9c9d67a5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * Linear Blending versus Selection
 <br>使用Etrain来选择g，使用Eval来计算![https://latex.codecogs.com/gif.latex?%5Calpha](https://latex.codecogs.com/gif.latex?%5Calpha)
+<br>即，先使用**Dtrain**来选择![https://latex.codecogs.com/gif.latex?g%5E-](https://latex.codecogs.com/gif.latex?g%5E-)，将![https://latex.codecogs.com/gif.latex?g%5E-](https://latex.codecogs.com/gif.latex?g%5E-)线性组合使用**Dval**学习得到权重![https://latex.codecogs.com/gif.latex?%5Calpha](https://latex.codecogs.com/gif.latex?%5Calpha)，最后使用所有数据得到g代替![https://latex.codecogs.com/gif.latex?g%5E-](https://latex.codecogs.com/gif.latex?g%5E-)
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-a77cc89fbc630c65.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-* Any Blending
+* Any Blending：G(t)可以是g(t)的任何函数形式（非线性）——**Stacking**
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-8ff037e790f9ef22.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * Blending in Practice
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-37a4a8324f1c4b34.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Bagging (Bootstrap Aggregation)
+* blending的做法就是将已经得到的gt进行aggregate的操作，操作形式如下：
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-5d521fc4e8449592.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>learning：**一边学习gt，一边把它合起来（决定aggregate操作方式）**？
+* 如何得到**不同的g**？
+<br>可以选取**不同模型H**；可以设置**不同的参数**，例如GD的学习率、迭代次数n，SVM的C等；可以由**算法的随机性**得到，例如PLA、随机种子等；可以选择**不同的数据样本**，**数据的随机性**，例如cross validation的![https://latex.codecogs.com/gif.latex?g%5E-](https://latex.codecogs.com/gif.latex?g%5E-)，每一份数据可能不一样。这些方法都可能得到不同的gt。
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-3ad00ec86889e586.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 如何利用已有的一份数据集来构造出不同的gt？
+<br>首先，回顾一下之前介绍的bias-­variance，即一个演算法的平均表现可以被拆成两项，一个是所有gt的共识（bias），更稳定，一个是不同gt之间的差距是多少（variance）。其中每个gt都是需要**新的数据集**的。只有一份数据集的情况下，如何构造新的数据集？
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-de78cc9847c84fba.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 上式中计算![https://latex.codecogs.com/gif.latex?%5Coverline%7Bg%7D](https://latex.codecogs.com/gif.latex?%5Coverline%7Bg%7D)需要无限多个g的平均，且每个g由新的资料产生，所以为了得到![https://latex.codecogs.com/gif.latex?%5Coverline%7Bg%7D](https://latex.codecogs.com/gif.latex?%5Coverline%7Bg%7D)，需要做**两个近似**：
+<br>T有限但是很大
+<br>由已有数据集D构造出![https://latex.codecogs.com/gif.latex?D_t%5Csim%20P%5EN](https://latex.codecogs.com/gif.latex?D_t%5Csim%20P%5EN)，独立同分布
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-cf99e7bf65fa63b6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 工具：bootstrapping，统计学工具，得到满足第二个条件的资料，**从已有数据集D中模拟出其他类似的样本Dt**
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-e06947014745476a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* bootstrapping的做法是**有放回的采样**，即随机选出一个样本后放回去，再采样下一个样本。随机过程！
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-0cbde51edc36860d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* bootstrap aggregation: Bagging，**元算法**，组合**基算法**
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-3c5034cb5612bfd1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-8650aa3b0c0a4e14.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Bagging Pocket in Action
+<br>只有当**演算法对数据样本分布的随机性比较敏感**的情况下，才有比较好的表现，因为此时才能得到不一样的g
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b0d7f576139f46ef.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
