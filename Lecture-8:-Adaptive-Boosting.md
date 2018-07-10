@@ -55,3 +55,6 @@
 <br>**前提**：![https://latex.codecogs.com/gif.latex?%5Cepsilon%20_t%5Cleq%20%5Cepsilon%20%3C%20%5Cfrac%7B1%7D%7B2%7D](https://latex.codecogs.com/gif.latex?%5Cepsilon%20_t%5Cleq%20%5Cepsilon%20%3C%20%5Cfrac%7B1%7D%7B2%7D)
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-c95011662fcf96ab.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Adaptive Boosting in Action
+* **decision stump模型**：选择一个“弱弱”的算法A，经过多次迭代得到Ein=0
+<br>“弱弱”的算法A：比如2D平面的垂直或者水平直线
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-063b37793be25639.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
