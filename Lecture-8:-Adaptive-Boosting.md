@@ -29,7 +29,7 @@
 * 希望在![https://latex.codecogs.com/gif.latex?u_n%5E%7B%28t&plus;1%29%7D](https://latex.codecogs.com/gif.latex?u_n%5E%7B%28t&plus;1%29%7D)时，gt犯错的点数=没犯错的点数
 <br>可以通过根据![https://latex.codecogs.com/gif.latex?u_n%5E%7B%28t%29%7D](https://latex.codecogs.com/gif.latex?u_n%5E%7B%28t%29%7D)时的错误率（数）来re-weighting得到![https://latex.codecogs.com/gif.latex?u_n%5E%7B%28t&plus;1%29%7D](https://latex.codecogs.com/gif.latex?u_n%5E%7B%28t&plus;1%29%7D)，**错误的样本在下一轮时权重更大！**
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-090745851cad1c45.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-# Adaptive Boosting Algorithm
+# Adaptive Boosting Algorithm——linear
 * ‘Optimal’ Re-weighting
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-490435f68d222c4d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * 新的**尺度因子**：**放大错误，缩小正确的点**
