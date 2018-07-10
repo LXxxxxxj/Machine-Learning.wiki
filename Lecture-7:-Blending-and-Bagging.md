@@ -55,7 +55,7 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-8ff037e790f9ef22.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * Blending in Practice
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-37a4a8324f1c4b34.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-# Bagging (Bootstrap Aggregation)
+# Bagging (Bootstrap Aggregation)——uniform
 * blending的做法就是将已经得到的gt进行aggregate的操作，操作形式如下：
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-5d521fc4e8449592.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 <br>learning：**一边学习gt，一边把它合起来（决定aggregate操作方式）**？
