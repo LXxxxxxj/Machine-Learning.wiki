@@ -76,3 +76,7 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-f9d0d5b160e7638a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
   > 决策树可以轻易的处理**特征缺失**问题
 # Decision Tree in Action
+* AdaBoost ­Stump算法的切割线是**横跨整个平面**的；而CART算法的切割线是**基于某个条件**的，所以一般不会横跨整个平面。
+* 由于CART是基于条件进行切割的，AdaBoost­ Stump是切完全的水平（垂直）刀，所以CART比AdaBoost­ Stump分类切割**更有效率**。
+* CART决策树有以下特点:
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-2e7dd8d00123cc7d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
