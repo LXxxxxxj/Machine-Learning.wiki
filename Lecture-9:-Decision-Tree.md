@@ -32,22 +32,30 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-39b0f4bdf213e301.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-12bd784ce40fa925.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
   > 四个选择：**分支个数，分支条件，终止条件，基本算法**
-* Classification and Regression Tree (C&RT)——常用
+* Classification and Regression Tree (CART)——常用
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-e32e473e63735979.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
   > 1. 分支的个数C=2，即**二叉树**（binary tree）的数据结构
   > 2. 每个分支最后的gt（树的叶子）是一个**常数**
 <br>按照最小化Ein的目标，对于binary/multiclass classification(0/1 error)问题，看正类和负类哪个更多，gt取所占**比例最多**的那一类yn；<br>对于regression(squared error)问题，gt则取所有yn的**平均值**——实数。
-* Branching in C&RT: **Purifying**
+* Branching in CART: **Purifying**
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-d6003bb110a71286.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-  > 1. C&RT**分支个数**C=2，一般采用**decision stump**的方法进行**数据切割**。也就是每次在一个维度上，**只对一个特征feature**将数据一分为二，左子树和右子树，分别**代表不同的类别**
+  > 1. CART**分支个数**C=2，一般采用**decision stump**的方法进行**数据切割**。也就是每次在一个维度上，**只根据一个特征feature**将数据一分为二，左子树和右子树，分别**代表不同的类别**
   > 2. 怎么切割才能让数据划分得最好呢（error最小）？
-<br>C&RT中使用**纯净度purifying**来选择最好的**decision stump**。（什么时候常数是一个好的预测？）
+<br>CART中使用**纯净度purifying**来选择最好的**decision stump**。（什么时候常数是一个好的预测？）
 <br>purifying的**核心思想**就是每次切割都尽可能让左子树和右子树中**同类样本占得比例最大**或者**yn都很接近**（regression），即**错误率最小**。比如说**classifiacation**问题中，如果左子树全是正样本，右子树全是负样本，那么它的纯净度就很大，说明该分支效果很好。
-<br>根据C&RT中purifying的思想，我们得到选择合适的分支条件b(x)的表达式如上所示。
+<br>根据CART中purifying的思想，我们得到选择合适的分支条件b(x)的表达式如上所示。
 <br>最好的decision stump重点包含**两个方面**：一个是刚刚介绍的**分支纯净度purifying**，purifying越大越好，而这里使用purifying相反的概念impurity，则impurity越小越好；另外一个是**左右分支纯净度所占的权重**，权重大小**由该分支的数据量决定**，分支包含的样本个数越多，则所占权重越大，分支包含的样本个数越少，则所占权重越小。上式中的|Dc with h|代表了分支c所占的权重。这里b(x)类似于**error function**（这也是为什么使用impurity代替purifying的原因），选择最好的decision stump，让所有分支的不纯度最小化，使**b(x)越小越好**。
 * Impurity Functions
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-dfd412b6f4a7196b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  > 方法1：预测值与真实值之间的误差，Ein
+<br>方法2：对于classification问题，
+<br>**classifition error**：如果某分支条件下，其中一个纯度最大，那么就选择其对应的decision stump，**只考虑纯度最大的那个分支**
+<br>**基尼指数**：考虑所有分支的纯度
 * Termination in C&RT
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-3c29dce8b4210e66.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  > 迭代终止条件：
+  1. 当前各个分支下包含的**所有样本yn都是同类**的，即不纯度impurity为0，表示该分支已经达到了最佳分类程度；
+  2. 该特征下**所有的xn相同**，无法对其进行区分，表示没有decision stumps。
+  > CART算法遇到迭代终止条件后就成为**完全长成树**（fully­-grown tree）。它每次分支为二，是**二叉树**结构，采用**purify**来选择**最佳的decision stump**来划分，最终得到的叶子（gt(x)）是**常数**。
 # Decision Tree Heuristics in C&RT
 # Decision Tree in Action
