@@ -57,5 +57,22 @@
   1. 当前各个分支下包含的**所有样本yn都是同类**的，即不纯度impurity为0，表示该分支已经达到了最佳分类程度；
   2. 该特征下**所有的xn相同**，无法对其进行区分，表示没有decision stumps。
   > CART算法遇到迭代终止条件后就成为**完全长成树**（fully­-grown tree）。它每次分支为二，是**二叉树**结构，采用**purify**来选择**最佳的decision stump**来划分，最终得到的叶子（gt(x)）是**常数**。
-# Decision Tree Heuristics in C&RT
+# Decision Tree Heuristics in CART
+* Basic CART Algorithm
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-448c074e34637ba7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 完全长成的树Ein=0，VC Dimension会很大，模型复杂度高，越分割后面结点的数据量就越少，发生**过拟合**
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-874038dbdf0891e9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Regularization by Pruning：需要**regularization**来控制整个模型的复杂度
+<br>衡量树复杂度：分割次数过多，或者**叶子结点太多**，那么可以令regularizer就为**决策树中叶子的总数**，正则化的目的是**尽可能减少叶子结点数**
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-e1ebb41d642c2715.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  > 1. 如何确定修剪多少叶子？
+<br>从完全长成的树出发，剪掉一片叶子，通过Ein来选择最好的那棵树，**重复此过程直到只剩下一片叶子**，然后从这些树中根据regularized decision tree的**error function**来进行选择，确定包含几片叶子的模型误差最小，就选择该模型。比如完成长成的树有10片叶子，剪枝后生成10棵树，从这10棵树里面选择最好的那个——**综合考虑Ein和复杂度**
+  > 2. 使用validation set的方式来选择![https://latex.codecogs.com/gif.latex?%5Clambda](https://latex.codecogs.com/gif.latex?%5Clambda)
+* 输入特征可以分为：数值输入与**类别输入**
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-4563f2e1bf0c8f61.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  > 决策树可以轻易的处理**类别输入**问题
+* 当**某些特征缺失**的时候，没有办法进行切割和分支选择。一种常用的方法就是**surrogate branch**，即**寻找与该特征相似的替代feature**。
+<br>确定“替代品”：在决策树**训练**的时候，找出与该特征相似的feature，如果替代的feature与原feature**切割的方式和结果是类似的**，那么就表明二者是相似的，就把该替代的feature也存储下来。当**预测**时遇到原feature缺失的情况，就用替代feature进行分支判断和选择。
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-f9d0d5b160e7638a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  > 决策树可以轻易的处理**特征缺失**问题
 # Decision Tree in Action
