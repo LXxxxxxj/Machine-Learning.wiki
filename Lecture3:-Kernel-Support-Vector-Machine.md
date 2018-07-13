@@ -1,5 +1,5 @@
-![image.png](https://upload-images.jianshu.io/upload_images/10860788-4b13cd4a90bb1a6f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)、
-* Goal: 与z空间维度![https://latex.codecogs.com/gif.latex?%5Cwidetilde%7Bd%7D](https://latex.codecogs.com/gif.latex?%5Cwidetilde%7Bd%7D)没有关系的演算法
+![image.png](https://upload-images.jianshu.io/upload_images/10860788-4b13cd4a90bb1a6f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Goal: 与z空间维度![https://latex.codecogs.com/gif.latex?%5Cwidetilde%7Bd%7D](https://latex.codecogs.com/gif.latex?%5Cwidetilde%7Bd%7D%)没有关系的演算法
 # Kernel Trick
 * 在Dual SVM中，使用二次规划进行求解时，需要计算![https://latex.codecogs.com/gif.latex?Q_D](https://latex.codecogs.com/gif.latex?Q_D)，其中，![https://latex.codecogs.com/gif.latex?q_%7Bn%2Cm%7D%3Dy_ny_mz_n%5ETz_m](https://latex.codecogs.com/gif.latex?q_%7Bn%2Cm%7D%3Dy_ny_mz_n%5ETz_m)，![https://latex.codecogs.com/gif.latex?z_n%5ETz_m%3D%5CPhi%20%28x_n%29%5ET%5CPhi%20%28x_m%29](https://latex.codecogs.com/gif.latex?z_n%5ETz_m%3D%5CPhi%20%28x_n%29%5ET%5CPhi%20%28x_m%29)中引入![https://latex.codecogs.com/gif.latex?%5Cwidetilde%7Bd%7D](https://latex.codecogs.com/gif.latex?%5Cwidetilde%7Bd%7D)
 * 先转换到z空间再做内积必然会引入![https://latex.codecogs.com/gif.latex?%5Cwidetilde%7Bd%7D](https://latex.codecogs.com/gif.latex?%5Cwidetilde%7Bd%7D)参数，从而在![https://latex.codecogs.com/gif.latex?%5Cwidetilde%7Bd%7D](https://latex.codecogs.com/gif.latex?%5Cwidetilde%7Bd%7D)很大的时候影响计算速度。
