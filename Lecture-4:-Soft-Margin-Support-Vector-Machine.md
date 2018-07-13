@@ -14,7 +14,7 @@
   2. 然后，对于犯错误的点，有的离边界很近，即error小，而有的离边界很远，error很大，上式的条件和目标**没有区分small error和large error**。
 * 继续做修正，区分小错和大错，惩罚的是犯了多大的错误而不再是犯了几个错误，满足QP的形式
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-421c16b55e8d104a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-* ![https://latex.codecogs.com/gif.latex?%5Cxi%20_n](https://latex.codecogs.com/gif.latex?%5Cxi%20_n)表示**每个点犯错误的程度**，越大，错误越大。
+* ![https://latex.codecogs.com/gif.latex?%5Cxi%20_n](https://latex.codecogs.com/gif.latex?%5Cxi%20_n%)表示**每个点犯错误的程度**，越大，错误越大。
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-bd68a13be78bbf29.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Dual Problem
 * 对偶问题
@@ -41,11 +41,11 @@
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-a20bf5ba8bbe102b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Model Selection
 * 在Soft­ Margin SVM Dual中，kernel的选择、C等参数的选择都非常重要，直接影响分类效果。
-* 例如，对于Gaussian SVM，不同的参数(C, ![https://latex.codecogs.com/gif.latex?%5Cgamma](https://latex.codecogs.com/gif.latex?%5Cgamma))会得到不同的margin。其中横坐标是C逐渐增大的情况，纵坐标是![https://latex.codecogs.com/gif.latex?%5Cgamma](https://latex.codecogs.com/gif.latex?%5Cgamma)逐渐增大的情况。
+* 例如，对于Gaussian SVM，不同的参数(C, ![https://latex.codecogs.com/gif.latex?%5Cgamma](https://latex.codecogs.com/gif.latex?%5Cgamma%))会得到不同的margin。其中横坐标是C逐渐增大的情况，纵坐标是![https://latex.codecogs.com/gif.latex?%5Cgamma](https://latex.codecogs.com/gif.latex?%5Cgamma%)逐渐增大的情况。
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-8dea23b3740878c4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * 选择参数最简单最好用的工具就是**validation**
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-f9c27f4f2ac9ddb7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-  > Ecv(C, ![https://latex.codecogs.com/gif.latex?%5Cgamma](https://latex.codecogs.com/gif.latex?%5Cgamma))并不是(C, ![https://latex.codecogs.com/gif.latex?%5Cgamma](https://latex.codecogs.com/gif.latex?%5Cgamma))的**连续函数**，很难使用最优化选择（例如梯度下降）。一般做法是**选取不同的离散的(C, ![https://latex.codecogs.com/gif.latex?%5Cgamma](https://latex.codecogs.com/gif.latex?%5Cgamma))值进行组合**，得到最小的Ecv，其对应的模型即为最佳模型。
+  > Ecv(C, ![https://latex.codecogs.com/gif.latex?%5Cgamma](https://latex.codecogs.com/gif.latex?%5Cgamma%))并不是(C, ![https://latex.codecogs.com/gif.latex?%5Cgamma](https://latex.codecogs.com/gif.latex?%5Cgamma%))的**连续函数**，很难使用最优化选择（例如梯度下降）。一般做法是**选取不同的离散的(C, ![https://latex.codecogs.com/gif.latex?%5Cgamma](https://latex.codecogs.com/gif.latex?%5Cgamma%))值进行组合**，得到最小的Ecv，其对应的模型即为最佳模型。
 * Leave-One-Out CV Error for SVM
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-25f4b4febf4ccf6a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * 通过SV的数量来选择模型，但是SV的数量**不是平滑**的，且只是**误差的一个上限，不是真实的误差**，通常用来排除比较危险的模型
